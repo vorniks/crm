@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowTrack - Project & Task Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app-bg"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <div>
+          <p class="brand-title">FlowTrack</p>
+          <p class="brand-subtitle">Asana-style workspace</p>
+        </div>
+      </div>
+
+      <section class="sidebar-section">
+        <div class="section-header">
+          <h2>Projects</h2>
+          <button id="addProjectBtn" class="ghost-btn">+ New</button>
+        </div>
+        <ul id="projectList" class="project-list"></ul>
+      </section>
+
+      <section class="sidebar-section">
+        <h2>Team</h2>
+        <ul id="memberList" class="member-list"></ul>
+      </section>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="activeProjectTitle">Workspace</h1>
+          <p id="taskCounter" class="muted"></p>
+        </div>
+        <div class="topbar-right">
+          <input id="searchInput" type="search" placeholder="Search tasks..." />
+          <select id="assigneeFilter">
+            <option value="">All assignees</option>
+          </select>
+          <select id="priorityFilter">
+            <option value="">All priorities</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="urgent">Urgent</option>
+          </select>
+          <button id="newTaskBtn" class="primary-btn">+ Add Task</button>
+        </div>
+      </header>
+
+      <section class="board-wrap">
+        <div class="board-head">
+          <h2>Board View</h2>
+          <p class="muted">Drag tasks across columns to update status.</p>
+        </div>
+        <div id="board" class="board"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="projectDialog" class="modal">
+    <form method="dialog" id="projectForm" class="modal-card">
+      <h3>New Project</h3>
+      <label>
+        Project name
+        <input id="projectName" required maxlength="80" />
+      </label>
+      <label>
+        Accent color
+        <input id="projectColor" type="color" value="#ff7a1a" />
+      </label>
+      <div class="modal-actions">
+        <button value="cancel" class="ghost-btn">Cancel</button>
+        <button id="saveProjectBtn" value="default" class="primary-btn">Create</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="taskDialog" class="modal">
+    <form method="dialog" id="taskForm" class="modal-card large">
+      <h3 id="taskModalTitle">New Task</h3>
+      <div class="grid-2">
+        <label>
+          Title
+          <input id="taskTitle" required maxlength="120" />
+        </label>
+        <label>
+          Status
+          <select id="taskStatus">
+            <option value="todo">To Do</option>
+            <option value="in_progress">In Progress</option>
+            <option value="blocked">Blocked</option>
+            <option value="done">Done</option>
+          </select>
+        </label>
+        <label>
+          Assignee
+          <select id="taskAssignee"></select>
+        </label>
+        <label>
+          Priority
+          <select id="taskPriority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="urgent">Urgent</option>
+          </select>
+        </label>
+        <label>
+          Due date
+          <input id="taskDueDate" type="date" />
+        </label>
+        <label>
+          Tags (comma separated)
+          <input id="taskTags" placeholder="frontend, release" />
+        </label>
+      </div>
+      <label>
+        Description
+        <textarea id="taskDescription" rows="3"></textarea>
+      </label>
+
+      <section class="comments">
+        <div class="section-header">
+          <h4>Comments</h4>
+        </div>
+        <ul id="commentList" class="comment-list"></ul>
+        <div class="comment-input">
+          <select id="commentAuthor"></select>
+          <input id="commentText" placeholder="Write an update..." />
+          <button type="button" id="addCommentBtn" class="ghost-btn">Add</button>
+        </div>
+      </section>
+
+      <div class="modal-actions">
+        <button id="deleteTaskBtn" type="button" class="danger-btn">Delete</button>
+        <div class="spacer"></div>
+        <button value="cancel" class="ghost-btn">Close</button>
+        <button id="saveTaskBtn" value="default" class="primary-btn">Save Task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./app.js"></script>
+</body>
+</html>
